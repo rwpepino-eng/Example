@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dosir Konstitusi — Edisi 05</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ECE3C7;
+    --paper-light:#F8F3E5;
+    --paper-dark:#DDCD9D;
+    --ink:#2A2620;
+    --ink-soft:#534C3F;
+    --navy:#1F3354;
+    --navy-soft:#3C5176;
+    --stamp:#9C2B26;
+    --stamp-dark:#7A201C;
+    --brass:#A8823C;
+    --brass-light:#C9A765;
+    --rule:#C9B98A;
+    --f-display:'Bitter',Georgia,'Times New Roman',serif;
+    --f-body:'Lora',Georgia,serif;
+    --f-mono:'Space Mono','Courier New',monospace;
+    --maxw:920px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper-dark);
+    font-family:var(--f-body);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .dossier{
+    max-width:var(--maxw);
+    margin:0 auto;
+    background:var(--paper);
+    position:relative;
+    box-shadow:0 0 60px rgba(0,0,0,.25);
+    overflow:hidden;
+  }
+
+  /* paper grain overlay */
+  .dossier::after{
+    content:"";
+    position:absolute; inset:0;
+    pointer-events:none;
+    opacity:.05;
+    z-index:5;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size:180px 180px;
+  }
+
+  a{color:inherit;}
+
+  /* ---------- tab navigation ---------- */
+  .tabs{
+    position:sticky; top:0; z-index:50;
+    display:flex; gap:6px;
+    padding:10px 28px 0;
+    background:var(--paper);
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tabs a{
+    flex:0 0 auto;
+    font-family:var(--f-mono);
+    font-size:11.5px;
+    letter-spacing:.04em;
+    text-decoration:none;
+    color:var(--paper-light);
+    background:var(--navy);
+    padding:9px 14px 8px;
+    border-radius:7px 7px 0 0;
+    white-space:nowrap;
+    border:1px solid var(--navy);
+    border-bottom:none;
+    transform:translateY(3px);
+    transition:transform .15s ease, background .15s ease;
+  }
+  .tabs a:hover{ transform:translateY(0); background:var(--stamp); border-color:var(--stamp);}
+
+  /* ---------- shared page scaffolding ---------- */
+  .page{
+    position:relative;
+    padding:64px 56px 70px;
+    border-top:1px solid var(--rule);
+  }
+  .page--cover{ border-top:none; padding-top:48px; }
+  .eyebrow{
+    font-family:var(--f-mono);
+    font-size:12px;
+    letter-spacing:.12em;
+    color:var(--stamp);
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+    margin:0 0 10px;
+  }
+  .eyebrow::after{ content:""; flex:1; height:1px; background:var(--rule); }
+  h2.title{
+    font-family:var(--f-display);
+    font-weight:800;
+    font-size:42px;
+    line-height:1.08;
+    color:var(--navy);
+    margin:0 0 18px;
+  }
+  .lede{
+    font-size:18px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    max-width:680px;
+    margin:0 0 36px;
+  }
+  .pull{
+    font-family:var(--f-display);
+    font-style:italic;
+    font-weight:600;
+    font-size:23px;
+    line-height:1.45;
+    color:var(--navy);
+    border-left:3px solid var(--stamp);
+    padding:4px 0 4px 24px;
+    margin:32px 0;
+  }
+  .card{
+    background:var(--paper-light);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    box-shadow:0 2px 0 var(--rule);
+  }
+  .foot-note{
+    font-family:var(--f-mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    text-align:right;
+    margin-top:30px;
+  }
+
+  /* ================= COVER ================= */
+  .cover-top{
+    padding:0 56px;
+  }
+  .file-tag{
+    display:inline-block;
+    font-family:var(--f-mono);
+    font-size:12.5px;
+    letter-spacing:.06em;
+    color:var(--navy);
+    border:1.5px solid var(--navy);
+    padding:5px 10px;
+    border-radius:3px;
+    transform:rotate(-1deg);
+  }
+  .kicker{
+    font-family:var(--f-mono);
+    font-size:11px;
+    letter-spacing:.12em;
+    color:var(--ink-soft);
+    line-height:1.6;
+    margin:18px 0 0;
+    max-width:380px;
+  }
+  .cover-mast{
+    padding:14px 56px 0;
+    padding-right:190px;
+    text-align:left;
+  }
+  .cover-mast h1{
+    font-family:var(--f-display);
+    font-weight:900;
+    font-size:78px;
+    line-height:0.96;
+    margin:14px 0 6px;
+    color:var(--navy);
+    letter-spacing:-.01em;
+  }
+  .cover-mast h1 span{ color:var(--stamp); }
+  .cover-sub{
+    font-family:var(--f-body);
+    font-style:italic;
+    font-size:19px;
+    color:var(--ink-soft);
+    max-width:560px;
+    line-height:1.6;
+    margin:0 0 8px;
+  }
+  .cover-rule{
+    height:3px;
+    background:repeating-linear-gradient(90deg,var(--navy) 0 14px, transparent 14px 20px);
+    margin:26px 56px 30px;
+  }
+  .cover-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:30px;
+    padding:0 56px 10px;
+    align-items:start;
+  }
+  .cover-mission{ padding-right:10px; }
+  .cover-mission h3, .cover-issue h3{
+    font-family:var(--f-mono);
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin:0 0 14px;
+  }
+  .mission-item{
+    display:flex; gap:12px; margin-bottom:16px;
+  }
+  .mission-num{
+    font-family:var(--f-display); font-weight:800; font-size:20px;
+    color:var(--stamp); flex:0 0 28px;
+  }
+  .mission-text{ font-size:15px; line-height:1.55; color:var(--ink); }
+  .cover-issue{
+    background:var(--paper-light);
+    border:1px solid var(--rule);
+    border-radius:4px;
+    padding:20px 22px;
+  }
+  .issue-list{ list-style:none; margin:0; padding:0; }
+  .issue-list li{
+    font-size:14.5px;
+    padding:9px 0;
+    border-bottom:1px dashed var(--rule);
+    display:flex; justify-content:space-between; gap:10px;
+  }
+  .issue-list li:last-child{ border-bottom:none; }
+  .issue-list .n{ font-family:var(--f-mono); color:var(--brass); font-weight:700; }
+
+  .stamp-wrap{ position:absolute; top:18px; right:30px; width:148px; height:148px; transform:rotate(8deg); opacity:.92; }
+  .stamp-wrap svg{ width:100%; height:100%; }
+
+  /* ================= TIMELINE ================= */
+  .tl{ position:relative; margin-top:8px; padding-left:34px; }
+  .tl::before{
+    content:""; position:absolute; left:9px; top:6px; bottom:6px; width:2px;
+    background:var(--rule);
+  }
+  .tl-item{ position:relative; padding-bottom:34px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-node{
+    position:absolute; left:-34px; top:2px;
+    width:20px; height:20px; border-radius:50%;
+    background:var(--stamp); border:3px solid var(--paper);
+    box-shadow:0 0 0 2px var(--brass);
+  }
+  .tl-date{
+    font-family:var(--f-mono); font-size:12.5px; font-weight:700;
+    color:var(--stamp); letter-spacing:.03em; margin-bottom:4px;
+  }
+  .tl-h{
+    font-family:var(--f-display); font-weight:700; font-size:21px;
+    color:var(--navy); margin:0 0 7px;
+  }
+  .tl-body{ font-size:15.3px; line-height:1.65; color:var(--ink); max-width:680px; }
+  .tl-sub{ margin:10px 0 0; padding-left:18px; font-size:14.5px; line-height:1.6; color:var(--ink-soft); }
+  .tl-sub li{ margin-bottom:4px; }
+
+  .anchor-box{
+    margin-top:40px; background:var(--navy); color:var(--paper-light);
+    border-radius:6px; padding:26px 28px;
+  }
+  .anchor-box h4{
+    font-family:var(--f-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--brass-light); margin:0 0 16px;
+  }
+  .anchor-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px 22px; }
+  .anchor-item{ font-size:13.6px; line-height:1.5; display:flex; gap:9px; }
+  .anchor-item b{ font-family:var(--f-display); color:var(--brass-light); }
+
+  /* ================= HIERARCHY ================= */
+  .stairs{ margin-top:10px; }
+  .step{
+    display:flex; align-items:flex-start; gap:18px;
+    background:var(--paper-light); border:1px solid var(--rule);
+    border-left:6px solid var(--brass);
+    border-radius:4px; padding:16px 20px;
+    margin-bottom:11px;
+  }
+  .step-badge{
+    flex:0 0 38px; height:38px; border-radius:50%;
+    background:var(--navy); color:var(--paper-light);
+    font-family:var(--f-mono); font-weight:700; font-size:15px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .step-name{ font-family:var(--f-display); font-weight:700; font-size:17.5px; color:var(--navy); margin:0 0 4px;}
+  .step-desc{ font-size:14.3px; line-height:1.55; color:var(--ink-soft); margin:0; }
+  .step1{ margin-left:0; }
+  .step2{ margin-left:14px; }
+  .step3{ margin-left:28px; }
+  .step4{ margin-left:42px; }
+  .step5{ margin-left:56px; }
+  .step6{ margin-left:70px; }
+  .step7{ margin-left:84px; }
+
+  .law-notes{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:30px; }
+  .law-note{ background:var(--paper-light); border:1px dashed var(--brass); border-radius:5px; padding:16px 18px; }
+  .law-note h5{ font-family:var(--f-mono); font-size:11.5px; letter-spacing:.06em; color:var(--stamp); text-transform:uppercase; margin:0 0 8px;}
+  .law-note p{ font-size:13.8px; line-height:1.55; color:var(--ink); margin:0; }
+
+  /* ================= SIKAP ================= */
+  .duo{ display:grid; grid-template-columns:1.15fr .85fr; gap:26px; margin-top:10px; }
+  .duo-col h3{
+    font-family:var(--f-mono); font-size:13px; letter-spacing:.08em;
+    display:flex; align-items:center; gap:8px; margin:0 0 16px;
+  }
+  .col-yes h3{ color:#3D6B3D; }
+  .col-no h3{ color:var(--stamp); }
+  .chk-list{ list-style:none; margin:0; padding:0; }
+  .chk-list li{
+    display:flex; gap:10px; align-items:flex-start;
+    font-size:14.6px; line-height:1.5; padding:8px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .chk-list li:last-child{ border-bottom:none; }
+  .chk-list svg{ flex:0 0 18px; margin-top:2px; }
+  .no-card{ background:var(--paper-light); border:1.5px solid var(--stamp); border-radius:5px; padding:18px 20px; }
+  .no-card .item{ display:flex; gap:10px; margin-bottom:14px; }
+  .no-card .item:last-child{ margin-bottom:0; }
+  .no-card svg{ flex:0 0 20px; margin-top:2px; }
+  .no-card p{ margin:0; font-size:14.3px; line-height:1.55; }
+  .no-card b{ display:block; font-family:var(--f-display); font-size:15.5px; color:var(--stamp-dark); margin-bottom:2px; }
+
+  .tiles{ display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:34px; }
+  .tile{ background:var(--navy); color:var(--paper-light); border-radius:6px; padding:16px 12px; text-align:left; }
+  .tile .ti{ margin-bottom:8px; }
+  .tile h6{ font-family:var(--f-display); font-size:14.5px; margin:0 0 5px; color:var(--brass-light); }
+  .tile p{ font-size:12px; line-height:1.45; margin:0; color:#E6E0CC; }
+
+  /* ================= CASE STUDY ================= */
+  .case-grid{ display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:start; margin-top:10px; }
+  .clip-card{
+    background:var(--paper-light); border:1px solid var(--rule); border-radius:4px;
+    padding:24px 24px 20px; position:relative;
+  }
+  .clip-card::before{
+    content:""; position:absolute; top:-10px; left:24px; width:46px; height:20px;
+    background:var(--brass-light); border-radius:3px; transform:rotate(-3deg);
+    box-shadow:0 2px 3px rgba(0,0,0,.2);
+  }
+  .clip-head{ font-family:var(--f-mono); font-size:11px; letter-spacing:.06em; color:var(--ink-soft); margin-bottom:10px; text-transform:uppercase;}
+  .clip-card h4{ font-family:var(--f-display); font-size:19px; color:var(--navy); margin:0 0 10px; }
+  .clip-card p{ font-size:14.6px; line-height:1.65; color:var(--ink); margin:0 0 10px; }
+  .src-tag{ font-family:var(--f-mono); font-size:11.5px; color:var(--brass); }
+
+  .task-card{ background:var(--stamp); color:var(--paper-light); border-radius:4px; padding:24px 24px 22px; position:relative; }
+  .task-card::after{
+    content:"TUGAS"; position:absolute; top:14px; right:-6px; transform:rotate(8deg);
+    font-family:var(--f-mono); font-weight:700; font-size:11px; letter-spacing:.1em;
+    border:2px solid var(--paper-light); padding:3px 9px; border-radius:3px; opacity:.85;
+  }
+  .task-card h4{ font-family:var(--f-display); font-size:19px; margin:0 0 12px; padding-right:60px;}
+  .task-card p{ font-size:14.6px; line-height:1.6; margin:0 0 14px; }
+  .task-card ul{ margin:0; padding-left:20px; }
+  .task-card li{ font-size:13.8px; line-height:1.55; margin-bottom:8px; }
+  .task-card .q-label{ font-family:var(--f-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; opacity:.8; margin:18px 0 8px; }
+
+  /* ================= BACK MATTER ================= */
+  .trivia{ background:var(--paper-light); border:1px solid var(--rule); border-radius:5px; padding:22px 24px; margin:8px 0 34px; }
+  .trivia h4{ font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--brass); margin:0 0 14px; display:flex; gap:8px; align-items:center;}
+  .trivia-item{ display:flex; gap:12px; margin-bottom:12px; font-size:14.3px; line-height:1.55; }
+  .trivia-item:last-child{ margin-bottom:0; }
+  .trivia-item .tnum{ font-family:var(--f-display); font-weight:800; color:var(--brass); flex:0 0 22px; }
+
+  .refs{ columns:2; column-gap:30px; margin-top:8px; }
+  .ref-item{ font-size:12.8px; line-height:1.55; color:var(--ink-soft); margin-bottom:13px; break-inside:avoid; }
+  .ref-item i{ color:var(--ink); }
+
+  .colophon{
+    margin-top:48px; padding-top:28px; border-top:1px solid var(--rule);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+  }
+  .colophon-text{ font-family:var(--f-mono); font-size:11.5px; color:var(--ink-soft); line-height:1.6; }
+  .seal-mini{ width:78px; height:78px; flex:0 0 78px; transform:rotate(-6deg); opacity:.9; }
+
+  /* ================= responsive ================= */
+  @media (max-width:760px){
+    .page{ padding:46px 22px 50px; }
+    .cover-top, .cover-mast, .cover-rule, .cover-grid{ padding-left:22px; padding-right:22px; }
+    .cover-rule{ margin-left:22px; margin-right:22px; }
+    .cover-mast h1{ font-size:46px; }
+    h2.title{ font-size:30px; }
+    .cover-grid{ grid-template-columns:1fr; }
+    .duo{ grid-template-columns:1fr; }
+    .case-grid{ grid-template-columns:1fr; }
+    .tiles{ grid-template-columns:repeat(2,1fr); }
+    .anchor-grid{ grid-template-columns:1fr 1fr; }
+    .law-notes{ grid-template-columns:1fr; }
+    .step2{margin-left:8px;} .step3{margin-left:16px;} .step4{margin-left:24px;}
+    .step5{margin-left:32px;} .step6{margin-left:40px;} .step7{margin-left:48px;}
+    .stamp-wrap{ width:104px; height:104px; top:10px; right:14px; }
+    .refs{ columns:1; }
+  }
+
+  @media print{
+    body{ background:var(--paper); }
+    .dossier{ box-shadow:none; }
+    .tabs{ display:none; }
+    .page{ page-break-after:always; }
+  }
+</style>
+</head>
+<body>
+<div class="dossier">
+
+  <nav class="tabs">
+    <a href="#timeline">01 · Jejak</a>
+    <a href="#hierarki">02 · Tangga Hukum</a>
+    <a href="#sikap">03 · Sikap Warga</a>
+    <a href="#kasus">04 · Studi Kasus</a>
+    <a href="#arsip">05 · Arsip</a>
+  </nav>
+
+  <!-- ================= COVER ================= -->
+  <section class="page page--cover">
+    <div class="cover-top">
+      <div class="file-tag">BERKAS NO. 05 / PPKn</div>
+    </div>
+
+    <div class="stamp-wrap">
+      <svg viewBox="0 0 200 200">
+        <defs>
+          <path id="topArc" d="M 28,108 A 72,72 0 1 1 172,108" fill="none"/>
+          <path id="botArc" d="M 172,108 A 72,72 0 1 1 28,108" fill="none"/>
+        </defs>
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#9C2B26" stroke-width="3"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#9C2B26" stroke-width="1.5"/>
+        <text font-family="'Space Mono',monospace" font-size="13.5" font-weight="700" fill="#9C2B26" letter-spacing="2">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">REPUBLIK INDONESIA</textPath>
+        </text>
+        <text font-family="'Space Mono',monospace" font-size="13.5" font-weight="700" fill="#9C2B26" letter-spacing="2">
+          <textPath href="#botArc" startOffset="50%" text-anchor="middle">ARSIP RESMI · SAH</textPath>
+        </text>
+        <g stroke="#9C2B26" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M78,86 h44 v54 l-22,12 -22,-12 z"/>
+          <line x1="86" y1="100" x2="114" y2="100"/>
+          <line x1="86" y1="110" x2="114" y2="110"/>
+          <line x1="86" y1="120" x2="106" y2="120"/>
+        </g>
+        <path d="M70,96 l8,8 14,-16" fill="none" stroke="#9C2B26" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(2,36) scale(0.9)"/>
+      </svg>
+    </div>
+
+    <div class="cover-mast">
+      <div class="kicker">PENDIDIKAN KEWARGANEGARAAN · UNIVERSITAS PAMULANG</div>
+      <h1>DOSIR<br><span>KONSTITUSI</span></h1>
+      <p class="cover-sub">Menyusuri nilai dan norma konstitusional UUD NRI 1945 — dari proklamasi, lewat tiga ganti rupa, hingga empat amandemen.</p>
+    </div>
+
+    <div class="cover-rule"></div>
+
+    <div class="cover-grid">
+      <div class="cover-mission">
+        <h3>Setelah membuka berkas ini, kamu akan mampu</h3>
+        <div class="mission-item">
+          <div class="mission-num">01</div>
+          <div class="mission-text">Memahami sejarah konstitusi di Indonesia, dari naskah 1945 hingga era amandemen.</div>
+        </div>
+        <div class="mission-item">
+          <div class="mission-num">02</div>
+          <div class="mission-text">Menjelaskan jenis dan hierarki peraturan perundang-undangan di Indonesia.</div>
+        </div>
+        <div class="mission-item">
+          <div class="mission-num">03</div>
+          <div class="mission-text">Menganalisis perilaku berkonstitusi dalam kehidupan berbangsa dan bernegara.</div>
+        </div>
+      </div>
+      <div class="cover-issue">
+        <h3>Dalam berkas ini</h3>
+        <ul class="issue-list">
+          <li><span>Jejak Panjang Sang Konstitusi</span><span class="n">01</span></li>
+          <li><span>Tujuh Anak Tangga Peraturan</span><span class="n">02</span></li>
+          <li><span>Wajah Warga yang Berkonstitusi</span><span class="n">03</span></li>
+          <li><span>Studi Kasus: Lalu Lintas</span><span class="n">04</span></li>
+          <li><span>Tahukah Kamu &amp; Rujukan</span><span class="n">05</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 TIMELINE ================= -->
+  <section class="page" id="timeline">
+    <div class="eyebrow">01 · Lini Masa</div>
+    <h2 class="title">Jejak Panjang Sang Konstitusi</h2>
+    <p class="lede">Konstitusi Indonesia tidak lahir sekali jadi. Sejak Proklamasi 1945, naskah dasar negara ini berganti rupa beberapa kali — melalui meja perundingan, pergantian sistem pemerintahan, satu dekrit, dan akhirnya empat amandemen — sebelum menemukan bentuknya yang kita kenal hari ini.</p>
+
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-node"></div>
+        <div class="tl-date">18 AGUSTUS 1945</div>
+        <h3 class="tl-h">UUD 1945 Disahkan</h3>
+        <p class="tl-body">Sehari setelah Proklamasi, PPKI menggelar sidang pertamanya dan mengesahkan undang-undang dasar negara: Pembukaan empat alinea dan batang tubuh berisi 37 pasal. Di dalam Pembukaan inilah rumusan Pancasila dicantumkan sebagai dasar negara — Ketuhanan Yang Maha Esa, Kemanusiaan yang adil dan beradab, Persatuan Indonesia, Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan perwakilan, serta Keadilan sosial bagi seluruh rakyat Indonesia.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-node"></div>
+        <div class="tl-date">1947 – 1949</div>
+        <h3 class="tl-h">Agresi Militer &amp; Konstitusi RIS</h3>
+        <p class="tl-body">Belanda, yang masih menganggap Indonesia miliknya, melancarkan Agresi Militer I (1947) dan II (1948) — masing-masing melanggar Perjanjian Linggarjati dan Roem-Royen. PBB turun tangan menggelar Konferensi Meja Bundar pada 27 Desember 1949, dan dari sanalah lahir Konstitusi Republik Indonesia Serikat yang disepakati kedua pihak.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-node"></div>
+        <div class="tl-date">1950 – 1959</div>
+        <h3 class="tl-h">UUD Sementara, Era yang Tak Tuntas</h3>
+        <p class="tl-body">Bentuk negara serikat dirasa tidak cocok dengan geografi Nusantara yang terdiri dari ribuan pulau. Pada 19 Mei 1950 disepakati kembali ke negara kesatuan, dan 15 Agustus 1950 Presiden Sukarno menandatangani UUD Sementara — dimaksudkan hanya sebagai jembatan transisi. Namun lebih dari dua setengah tahun bekerja, Badan Konstituante tak pernah merampungkan UUD baru akibat pertentangan partai-partai politik.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-node"></div>
+        <div class="tl-date">5 JULI 1959</div>
+        <h3 class="tl-h">Dekrit Presiden: Kembali ke UUD 1945</h3>
+        <p class="tl-body">Pemerintahan parlementer yang tak stabil dan kabinet yang terus berganti mendorong Presiden Sukarno mengeluarkan Dekrit Presiden, mengembalikan berlakunya UUD 1945 dan memperkenalkan konsep Demokrasi Terpimpin. Periode ini diwarnai gerakan G30S pada September 1965, hingga akhirnya mandat pemerintahan beralih ke Jenderal Soeharto untuk mengatasi situasi yang genting.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-node"></div>
+        <div class="tl-date">1966 – 1998</div>
+        <h3 class="tl-h">32 Tahun di Bawah Orde Baru</h3>
+        <p class="tl-body">Presiden Soeharto memimpin selama tiga dekade dengan capaian signifikan di sektor ekonomi dan pembangunan. Namun Undang-Undang Nomor 5 Tahun 1985 mensyaratkan persetujuan minimal 90% rakyat untuk mengubah UUD 1945 — sebuah pintu amandemen yang praktis tertutup. Era ini berakhir saat Soeharto menyatakan mundur pada 21 Mei 1998, digantikan oleh B.J. Habibie.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-node"></div>
+        <div class="tl-date">1999 – 2002</div>
+        <h3 class="tl-h">Empat Amandemen, Satu Konstitusi</h3>
+        <p class="tl-body">UUD 1945 diamandemen sebanyak empat kali, masing-masing dilakukan dengan tiga cara: merevisi rumusan lama, menyusun rumusan yang sama sekali baru, atau menghapus ketentuan yang sudah tidak relevan.</p>
+        <ul class="tl-sub">
+          <li><b>Merevisi rumusan</b> — contoh: susunan MPR diubah dari "DPR + utusan daerah/golongan" menjadi "DPR + DPD hasil pemilu".</li>
+          <li><b>Rumusan baru</b> — contoh: Presiden dan Wakil Presiden yang dulunya dipilih MPR, kini dipilih langsung oleh rakyat.</li>
+          <li><b>Menghapus rumusan</b> — contoh: ketentuan tentang Dewan Pertimbangan Agung dihapuskan.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="anchor-box">
+      <h4>Enam Jangkar yang Tak Boleh Goyah</h4>
+      <div class="anchor-grid">
+        <div class="anchor-item"><b>1</b> Pancasila sebagai dasar negara</div>
+        <div class="anchor-item"><b>2</b> Indonesia tetap negara kesatuan</div>
+        <div class="anchor-item"><b>3</b> Rakyat pemegang kedaulatan tertinggi</div>
+        <div class="anchor-item"><b>4</b> Indonesia adalah negara hukum</div>
+        <div class="anchor-item"><b>5</b> HAM tetap dijamin &amp; dihormati</div>
+        <div class="anchor-item"><b>6</b> Negara menjamin kesejahteraan sosial</div>
+      </div>
+    </div>
+    <p class="foot-note">Catatan editor: keempat amandemen tidak pernah menyentuh satu kata pun di Pembukaan UUD 1945.</p>
+  </section>
+
+  <!-- ================= 02 HIERARKI ================= -->
+  <section class="page" id="hierarki">
+    <div class="eyebrow">02 · Tangga Hukum</div>
+    <h2 class="title">Tujuh Anak Tangga Peraturan</h2>
+    <p class="lede">Berdasarkan Undang-Undang Nomor 12 Tahun 2011, setiap produk hukum di Indonesia berdiri dalam satu garis komando yang jelas. Aturan yang berada di tangga lebih rendah tidak boleh bertentangan dengan aturan di atasnya.</p>
+
+    <div class="stairs">
+      <div class="step step1">
+        <div class="step-badge">1</div>
+        <div><p class="step-name">UUD Negara RI 1945</p><p class="step-desc">Aturan tertinggi. Memuat sejarah kemerdekaan, dasar negara, tujuan, dan cita-cita bangsa.</p></div>
+      </div>
+      <div class="step step2">
+        <div class="step-badge">2</div>
+        <div><p class="step-name">Ketetapan MPR (TAP MPR)</p><p class="step-desc">Putusan sidang MPR. "Ketetapan" mengikat ke dalam &amp; ke luar majelis; "keputusan" hanya mengikat ke dalam.</p></div>
+      </div>
+      <div class="step step3">
+        <div class="step-badge">3</div>
+        <div><p class="step-name">Undang-Undang / Perppu</p><p class="step-desc">Perppu diterbitkan Presiden dalam keadaan mendesak, lalu diajukan ke DPR untuk disetujui (jadi UU) atau ditolak (wajib dicabut).</p></div>
+      </div>
+      <div class="step step4">
+        <div class="step-badge">4</div>
+        <div><p class="step-name">Peraturan Pemerintah</p><p class="step-desc">Ditetapkan Presiden untuk menjalankan undang-undang sebagaimana mestinya.</p></div>
+      </div>
+      <div class="step step5">
+        <div class="step-badge">5</div>
+        <div><p class="step-name">Peraturan Presiden (Perpres)</p><p class="step-desc">Mengatur pelaksanaan kekuasaan pemerintahan di tingkat yang lebih teknis.</p></div>
+      </div>
+      <div class="step step6">
+        <div class="step-badge">6</div>
+        <div><p class="step-name">Peraturan Daerah Provinsi</p><p class="step-desc">Dibentuk DPRD provinsi untuk kelancaran tata kelola pemerintahan daerah.</p></div>
+      </div>
+      <div class="step step7">
+        <div class="step-badge">7</div>
+        <div><p class="step-name">Peraturan Daerah Kabupaten/Kota</p><p class="step-desc">Dibentuk DPRD kabupaten/kota bersama bupati atau wali kota, berlaku di wilayah setempat.</p></div>
+      </div>
+    </div>
+
+    <div class="law-notes">
+      <div class="law-note">
+        <h5>Tentang Perppu</h5>
+        <p>Diterbitkan presiden hanya dalam "hal ihwal kegentingan yang memaksa" — sifatnya sementara sampai mendapat keputusan DPR.</p>
+      </div>
+      <div class="law-note">
+        <h5>Tentang Peraturan Pemerintah &amp; Perpres</h5>
+        <p>Keduanya adalah instrumen presiden untuk menjalankan aturan di atasnya — bedanya pada cakupan dan tingkat teknis pelaksanaannya.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 SIKAP ================= -->
+  <section class="page" id="sikap">
+    <div class="eyebrow">03 · Perilaku Berkonstitusi</div>
+    <h2 class="title">Wajah Warga yang Berkonstitusi</h2>
+    <p class="lede">Cita-cita Pembukaan UUD 1945 — kesejahteraan umum dan perdamaian — hanya tercapai bila setiap warga negara hidup berkonstitusi dengan baik.</p>
+
+    <p class="pull">"Bila setiap warga taat hukum, kesejahteraan dan ketenteraman akan tercapai. Sebaliknya, pelanggaran terhadap hukum hanya melahirkan perpecahan."</p>
+
+    <div class="duo">
+      <div class="duo-col col-yes">
+        <h3>✓ Sikap yang Dianjurkan</h3>
+        <ul class="chk-list">
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.5" fill="#3D6B3D"/><path d="M5 9.5l2.7 2.7L13 6.5" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Menyalurkan kritik dan aspirasi lewat wakil rakyat di pemerintahan.</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.5" fill="#3D6B3D"/><path d="M5 9.5l2.7 2.7L13 6.5" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Menempuh musyawarah atau jalur hukum, bukan main hakim sendiri.</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.5" fill="#3D6B3D"/><path d="M5 9.5l2.7 2.7L13 6.5" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Lebih banyak berkontribusi daripada sekadar menuntut.</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.5" fill="#3D6B3D"/><path d="M5 9.5l2.7 2.7L13 6.5" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Ikut serta dalam upaya bela negara.</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.5" fill="#3D6B3D"/><path d="M5 9.5l2.7 2.7L13 6.5" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Menghargai karya dan hak asasi orang lain.</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.5" fill="#3D6B3D"/><path d="M5 9.5l2.7 2.7L13 6.5" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Taat hukum dan peraturan, di mana pun berada.</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.5" fill="#3D6B3D"/><path d="M5 9.5l2.7 2.7L13 6.5" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Menjaga keseimbangan antara hak dan kewajiban.</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.5" fill="#3D6B3D"/><path d="M5 9.5l2.7 2.7L13 6.5" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Mendukung pemilu yang jujur dan adil, tanpa suap atau intimidasi.</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.5" fill="#3D6B3D"/><path d="M5 9.5l2.7 2.7L13 6.5" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Menyuarakan pendapat secara damai — bukan kekerasan atau anarki.</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.5" fill="#3D6B3D"/><path d="M5 9.5l2.7 2.7L13 6.5" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Membayar pajak tepat waktu.</li>
+        </ul>
+      </div>
+      <div class="duo-col col-no">
+        <h3>✗ Sikap yang Dihindari</h3>
+        <div class="no-card">
+          <div class="item">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9.5" fill="#9C2B26"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <p><b>Melanggar isi konstitusi</b>Mengabaikan aturan dan norma yang sudah ditetapkan bersama.</p>
+          </div>
+          <div class="item">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9.5" fill="#9C2B26"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <p><b>Menyalahgunakan konstitusi</b>Memanfaatkan kekuasaan untuk kepentingan pribadi atau golongan, termasuk korupsi.</p>
+          </div>
+        </div>
+        <p class="foot-note" style="text-align:left; margin-top:18px;">Akibatnya bertingkat: dari hilangnya kepercayaan publik, ketertiban yang terganggu, hingga — bila dibiarkan — perpecahan dan konflik yang lebih besar.</p>
+      </div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile">
+        <div class="ti"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M4 11h14M11 4v14" stroke="#C9A765" stroke-width="1.6"/><circle cx="11" cy="11" r="9" stroke="#C9A765" stroke-width="1.4" fill="none"/></svg></div>
+        <h6>Bersikap Terbuka</h6>
+        <p>Berani menuangkan ide, gagasan, dan kritik yang membangun jalannya pemerintahan.</p>
+      </div>
+      <div class="tile">
+        <div class="ti"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 17l5-12 5 12M7.5 11h5" stroke="#C9A765" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div>
+        <h6>Mandiri Atasi Masalah</h6>
+        <p>Menyelesaikan persoalan sendiri tanpa emosi, kekerasan, atau cara anarkis.</p>
+      </div>
+      <div class="tile">
+        <div class="ti"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" stroke="#C9A765" stroke-width="1.5" fill="none"/><path d="M11 3v16M3 11h16" stroke="#C9A765" stroke-width="1" opacity=".6"/></svg></div>
+        <h6>Sadar akan Perbedaan</h6>
+        <p>Memahami kemajemukan Indonesia lewat semangat Bhinneka Tunggal Ika.</p>
+      </div>
+      <div class="tile">
+        <div class="ti"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 4l2.5 5.2 5.7.8-4.1 4 1 5.6L11 17l-5.1 2.6 1-5.6-4.1-4 5.7-.8z" stroke="#C9A765" stroke-width="1.3" fill="none"/></svg></div>
+        <h6>Harapan Realistis</h6>
+        <p>Memiliki cita-cita yang membumi bagi diri, sesama, dan negara.</p>
+      </div>
+      <div class="tile">
+        <div class="ti"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M6 18V9l5-5 5 5v9" stroke="#C9A765" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M9 18v-5h4v5" stroke="#C9A765" stroke-width="1.4" fill="none"/></svg></div>
+        <h6>Bangga Karya Bangsa</h6>
+        <p>Mengakui dan menghargai hasil cipta serta budaya bangsa sendiri.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 STUDI KASUS ================= -->
+  <section class="page" id="kasus">
+    <div class="eyebrow">04 · Studi Kasus</div>
+    <h2 class="title">Berkas Lapangan: Lalu Lintas Palangka Raya</h2>
+    <p class="lede">Sebuah laporan dari lapangan, untuk dibedah dengan kacamata perilaku berkonstitusi.</p>
+
+    <div class="case-grid">
+      <div class="clip-card">
+        <div class="clip-head">Potongan Berita</div>
+        <h4>Kesadaran Tertib Lalu Lintas Masih Minim</h4>
+        <p>Kepolisian Resort Palangka Raya melaporkan rendahnya kepatuhan warga terhadap aturan lalu lintas — mulai dari menerobos lampu merah, melawan arus jalan satu arah, hingga tidak mengenakan helm. Akibatnya, angka kecelakaan ringan di wilayah tersebut ikut meningkat.</p>
+        <p>Data kepolisian menunjukkan korban kecelakaan didominasi remaja usia 15–25 tahun, sehingga edukasi keselamatan berkendara dinilai perlu ditanamkan sejak usia dini. Pihak kepolisian secara rutin mengevaluasi kinerja petugas lalu lintas dan terus menggencarkan sosialisasi ketertiban kepada masyarakat, khususnya kalangan remaja.</p>
+        <div class="src-tag">Sumber: Antara News — "Kesadaran Masyarakat Palangka Raya Tertib Lalu Lintas Minim"</div>
+      </div>
+
+      <div class="task-card">
+        <h4>Tugas Pembaca</h4>
+        <p>Dari artikel di atas, berikan analisis terkait dengan perilaku konstitusional, lalu berikan alternatif solusi atas permasalahan tersebut.</p>
+        <div class="q-label">Poin pemantik diskusi</div>
+        <ul>
+          <li>Apa kaitan antara taat aturan lalu lintas dan sikap "taat hukum" dalam perilaku berkonstitusi?</li>
+          <li>Mengapa kelompok usia 15–25 tahun paling rentan terhadap ketidaktaatan ini?</li>
+          <li>Solusi apa yang bisa melibatkan keluarga dan sekolah, di luar razia dan sosialisasi polisi?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 ARSIP / BACK MATTER ================= -->
+  <section class="page" id="arsip">
+    <div class="eyebrow">05 · Arsip &amp; Rujukan</div>
+    <h2 class="title">Tahukah Kamu &amp; Daftar Pustaka</h2>
+
+    <div class="trivia">
+      <h4>★ Tahukah Kamu?</h4>
+      <div class="trivia-item"><span class="tnum">1</span> UUD 1945 telah diamandemen empat kali sejak 1999–2002, namun Pembukaannya tidak pernah diubah satu kata pun.</div>
+      <div class="trivia-item"><span class="tnum">2</span> Sebelum amandemen, Presiden dan Wakil Presiden dipilih oleh MPR. Kini, rakyat memilih langsung lewat pemilihan umum.</div>
+      <div class="trivia-item"><span class="tnum">3</span> UUD 1945 yang asli sempat "berganti rupa" menjadi Konstitusi RIS dan UUD Sementara, sebelum kembali berlaku lewat Dekrit Presiden 1959.</div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:10px;">Daftar Pustaka</div>
+    <div class="refs">
+      <div class="ref-item">Budiardjo, Miriam. (1984). <i>Dasar-Dasar Ilmu Politik</i>. Jakarta: Gramedia.</div>
+      <div class="ref-item">Chaidir, Ellydar. (2007). <i>Hukum dan Teori Konstitusi</i>. Yogyakarta: Kreasi Total Media.</div>
+      <div class="ref-item">Harahap, Krisna. <i>Konstitusi Republik Indonesia Sejak Proklamasi Hingga Reformasi</i>. Bandung: PT. Grafiti Budi Utami.</div>
+      <div class="ref-item">Indra, Mexsasai. (2007). <i>Komisi Konstitusi Indonesia (Perbandingannya dengan Beberapa Negara)</i>. Jurnal Konstitusi, Vol. 1 No. 1, ISSN 1829-8095.</div>
+      <div class="ref-item">Kusnardy, Moh., &amp; Harmaily Ibrahim. (1983). <i>Pengantar Tata Hukum Negara Indonesia</i>. Jakarta: FHUI.</div>
+      <div class="ref-item">Mahfud, Mohd. (2000). <i>Demokrasi dan Konstitusi di Indonesia</i>. Jakarta: Rineka Cipta.</div>
+      <div class="ref-item">Tim Penyusun Buku Ajar MKWU Ristekdikti. (2016). <i>Pendidikan Kewarganegaraan untuk Perguruan Tinggi</i>. Cetakan I. Jakarta: Ristekdikti.</div>
+      <div class="ref-item"><i>Undang-Undang Dasar 1945</i>, Cetakan II 2008. Yogyakarta: Pustaka Yustisia.</div>
+      <div class="ref-item">Undang-Undang Nomor 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan.</div>
+    </div>
+
+    <div class="colophon">
+      <div class="colophon-text">
+        DOSIR KONSTITUSI · EDISI 05<br>
+        Diadaptasi dari modul Pendidikan Kewarganegaraan,<br>
+        Universitas Pamulang — Pertemuan 5<br>
+        Disusun ulang oleh Tim Redaksi · Juni 2026
+      </div>
+      <div class="seal-mini">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="44" fill="none" stroke="#9C2B26" stroke-width="2.4"/>
+          <circle cx="50" cy="50" r="36" fill="none" stroke="#9C2B26" stroke-width="1"/>
+          <text x="50" y="46" text-anchor="middle" font-family="'Space Mono',monospace" font-size="9" font-weight="700" fill="#9C2B26">BERKAS</text>
+          <text x="50" y="60" text-anchor="middle" font-family="'Space Mono',monospace" font-size="9" font-weight="700" fill="#9C2B26">DITUTUP</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
